@@ -9,6 +9,9 @@ FIXED:
 - `GenericTableModel.setData` tells the table that the rows changed, as every other method that changes them does. A
   table on the screen kept its old size, without a scroll bar for the rows below the window, and its old selection
   until something else made it look again. A caller that fires the event itself after `setData` no longer needs to
+- `GenericTableModel.replaceWith` keeps the rows when it is given the list the model holds. It emptied the table and,
+  after `setData`, the caller's own list with it. It also tells the table once instead of twice, no longer with an empty
+  model in between
 
 Version 4.0
 -------------

@@ -90,15 +90,17 @@ public abstract class GenericTableModel<T> extends AbstractTableModel
 	}
 
 	/**
-	 * Adds the list.
+	 * Replaces all rows with the given ones and tells the listeners once, when the new rows are
+	 * there. The given list may be the one this model holds.
 	 *
 	 * @param list
-	 *            the list of rows to add.
+	 *            the list with the new rows.
 	 */
 	public void replaceWith(final List<T> list)
 	{
-		removeAll();
-		data.addAll(list);
+		final List<T> rows = new ArrayList<>(list);
+		data.clear();
+		data.addAll(rows);
 		fireTableDataChanged();
 	}
 
