@@ -123,4 +123,36 @@ public class GenericTableModelTest
 
 		assertEquals(-1, table.getSelectedRow());
 	}
+
+	/**
+	 * Test that {@link GenericTableModel#replaceWith(List)} keeps the rows when it is given the
+	 * list the model holds, which is the caller's own after {@link GenericTableModel#setData(List)}
+	 */
+	@Test
+	public void testReplaceWithTheListTheModelHolds()
+	{
+		final List<String> rows = new ArrayList<>(List.of("a", "b"));
+		final GenericTableModel<String> model = newModel(List.of());
+		model.setData(rows);
+
+		model.replaceWith(rows);
+
+		assertEquals(List.of("a", "b"), model.getData());
+		assertEquals(List.of("a", "b"), rows, "the caller's list");
+	}
+
+	/**
+	 * Test that the listeners never see the model between the old and the new rows
+	 */
+	@Test
+	public void testReplaceWithTellsTheListenersOnce()
+	{
+		final GenericTableModel<String> model = newModel(List.of("a", "b"));
+		final List<List<String>> told = new ArrayList<>();
+		model.addTableModelListener(event -> told.add(List.copyOf(model.getData())));
+
+		model.replaceWith(List.of("c", "d"));
+
+		assertEquals(List.of(List.of("c", "d")), told);
+	}
 }
