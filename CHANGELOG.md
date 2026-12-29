@@ -1,8 +1,11 @@
 ## Change log
 ----------------------
 
-Version 4.1-SNAPSHOT
+Version 4.1
 -------------
+
+The table model tells its table about every change of the rows. Like 4.0 it needs Java 25, and its public API is
+compatible with 4.0.
 
 FIXED:
 
@@ -16,6 +19,9 @@ FIXED:
 CHANGED:
 
 - dependencies raised: commons-lang3 3.21.0 -> 3.22.0 and swing-base-components 5.2.1 -> 5.3.1
+- the build compares the public API with the last release and fails on an incompatible change within a major version
+- the tests run on a display of their own, never on the desktop's, through the own-display Gradle plugin
+- Gradle 9.9.4, from 9.8.2
 
 Version 4.0
 -------------
