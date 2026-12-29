@@ -38,13 +38,13 @@ your project `build.gradle` if you want to import the core functionality of swin
 
 define version in file gradle.properties
 ```
-swingTableComponentsVersion=4.0
+swingTableComponentsVersion=4.1
 ```
 
 or in build.gradle ext area
 
 ```
-    swingTableComponentsVersion = "4.0"
+    swingTableComponentsVersion = "4.1"
 ```
 
 then add the dependency to the dependencies area
@@ -65,7 +65,7 @@ Than you can add the dependency to your dependencies:
     <properties>
             ...
         <!-- swing-table-components version -->
-        <swing-table-components.version>4.0</swing-table-components.version>
+        <swing-table-components.version>4.1</swing-table-components.version>
             ...
     </properties>
             ...
