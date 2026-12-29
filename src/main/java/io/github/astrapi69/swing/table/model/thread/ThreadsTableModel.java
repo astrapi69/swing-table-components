@@ -146,10 +146,7 @@ public class ThreadsTableModel extends BaseTableModel<ThreadDataBean>
 			try
 			{
 				newThreadData();
-				SwingUtilities.invokeAndWait(() -> {
-					updateCurrentThreadData();
-					fireTableDataChanged();
-				});
+				SwingUtilities.invokeAndWait(this::updateCurrentThreadData);
 				Thread.sleep(1000);
 			}
 			catch (final InterruptedException exception)
