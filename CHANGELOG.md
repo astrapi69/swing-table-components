@@ -13,6 +13,10 @@ FIXED:
   after `setData`, the caller's own list with it. It also tells the table once instead of twice, no longer with an empty
   model in between
 
+CHANGED:
+
+- dependencies raised: commons-lang3 3.21.0 -> 3.22.0 and swing-base-components 5.2.1 -> 5.3.1
+
 Version 4.0
 -------------
 
