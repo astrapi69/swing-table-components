@@ -138,7 +138,8 @@ public abstract class GenericTableModel<T> extends AbstractTableModel
 	}
 
 	/**
-	 * Sets the data.
+	 * Sets the data and tells the listeners, a table among them, that the rows changed. The model
+	 * holds the given list itself, not a copy.
 	 *
 	 * @param data
 	 *            the new data
@@ -146,6 +147,7 @@ public abstract class GenericTableModel<T> extends AbstractTableModel
 	public void setData(final List<T> data)
 	{
 		this.data = data;
+		fireTableDataChanged();
 	}
 
 	/**
